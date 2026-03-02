@@ -73,3 +73,4 @@ git push -u origin main
 - MediaPipe assets are loaded from:
   - `https://cdn.jsdelivr.net`
   - `https://storage.googleapis.com`
+- After changing `vercel.json`, trigger a fresh deploy in Vercel so new headers are applied.

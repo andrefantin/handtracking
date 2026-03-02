@@ -64,6 +64,7 @@ let dragStartPinchAngle = 0;
 let dragStartScale = 1;
 let dragStartRotation = 0;
 let activeDragHandKey = null;
+let autoStartAttempted = false;
 const handStateByKey = {};
 
 function getDraggables() {
@@ -487,19 +488,39 @@ async function setupModel() {
     "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.15/wasm"
   );
 
-  handLandmarker = await HandLandmarker.createFromOptions(vision, {
-    baseOptions: {
-      modelAssetPath:
-        "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
-      delegate: "GPU"
-    },
-    runningMode: "VIDEO",
-    numHands: 2,
-    minHandDetectionConfidence: 0.5,
-    minTrackingConfidence: 0.5
-  });
+  const modelAssetPath =
+    "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
 
-  setStatus("Model ready. Start camera.");
+  try {
+    handLandmarker = await HandLandmarker.createFromOptions(vision, {
+      baseOptions: {
+        modelAssetPath,
+        delegate: "GPU"
+      },
+      runningMode: "VIDEO",
+      numHands: 2,
+      minHandDetectionConfidence: 0.5,
+      minTrackingConfidence: 0.5
+    });
+  } catch (gpuError) {
+    console.warn("GPU delegate failed. Falling back to CPU delegate.", gpuError);
+    handLandmarker = await HandLandmarker.createFromOptions(vision, {
+      baseOptions: {
+        modelAssetPath,
+        delegate: "CPU"
+      },
+      runningMode: "VIDEO",
+      numHands: 2,
+      minHandDetectionConfidence: 0.5,
+      minTrackingConfidence: 0.5
+    });
+  }
+
+  setStatus("Model ready. Requesting camera permission...");
+  if (!autoStartAttempted) {
+    autoStartAttempted = true;
+    await startCamera();
+  }
 }
 
 async function startCamera() {
