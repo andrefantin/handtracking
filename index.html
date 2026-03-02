@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hand Motion Playground</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="scene" aria-label="Hand controlled object playground">
+      <video id="webcam" playsinline autoplay muted></video>
+      <canvas id="overlay"></canvas>
+
+      <div class="topbar">
+        <h1>Hand Motion Playground</h1>
+        <div class="controls-row">
+          <button id="startButton" class="btn primary">Start</button>
+          <button id="stopButton" class="btn" disabled>Stop</button>
+        </div>
+        <div id="status" class="status">Loading hand tracking model...</div>
+      </div>
+
+      <div id="objectsLayer" class="objects-layer" aria-label="draggable objects">
+        <div class="draggable star-card" style="left: 15%; top: 28%;">
+          <div class="icon">✦</div>
+          <div class="label">Stellar Card</div>
+        </div>
+
+        <div class="draggable note-card" style="left: 72%; top: 26%;">
+          <div class="label">Mission Note</div>
+          <p>Collect all stars</p>
+        </div>
+
+        <div class="draggable orb" style="left: 22%; top: 72%;">
+          <div class="glow"></div>
+        </div>
+
+        <div class="draggable rocket" style="left: 76%; top: 68%;">
+          <span>🚀</span>
+        </div>
+
+        <div class="draggable prism" style="left: 48%; top: 50%; --obj-rotation: 45deg;">
+          <div class="prism-inner"></div>
+        </div>
+      </div>
+
+      <button id="addButton" class="fab add" aria-label="Add object">+</button>
+      <div id="binZone" class="fab bin" aria-label="Delete zone">🗑️</div>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
